@@ -18,3 +18,7 @@ data/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Generated FAISS index and document metadata
+faiss_index.bin
+document_chunks.json
