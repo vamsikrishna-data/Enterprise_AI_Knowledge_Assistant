@@ -2,6 +2,7 @@
 [
     {
         "id": 1,
+        "category": "HR",
         "question": "How many days of paid annual leave do employees receive per year?",
         "expected_answer": "20 days",
         "required_keywords": ["20 days"],
@@ -10,6 +11,7 @@
     },
     {
         "id": 2,
+        "category": "HR",
         "question": "How many days of paid sick leave do employees receive per year?",
         "expected_answer": "10 days",
         "required_keywords": ["10 days"],
@@ -18,6 +20,7 @@
     },
     {
         "id": 3,
+        "category": "HR",
         "question": "How many days per week can employees work remotely?",
         "expected_answer": "3 days per week with manager approval",
         "required_keywords": [
@@ -29,6 +32,7 @@
     },
     {
         "id": 4,
+        "category": "HR",
         "question": "What are the company's standard working hours?",
         "expected_answer": "9:00 AM to 6:00 PM, Monday through Friday",
         "required_keywords": [
@@ -42,7 +46,142 @@
     },
     {
         "id": 5,
+        "category": "Unanswerable",
         "question": "How many days of maternity leave do employees receive?",
+        "expected_answer": "I could not find that information in the provided documents.",
+        "required_keywords": [
+            "I could not find that information in the provided documents."
+        ],
+        "expected_source": null,
+        "answerable": false
+    },
+    {
+        "id": 6,
+        "category": "IT",
+        "question": "What are the minimum password length, required character types, and password change frequency for employees?",
+        "expected_answer": "12 characters, uppercase, lowercase, numbers, special characters, every 90 days",
+        "required_keywords": [
+            "12 characters",
+            "uppercase",
+            "lowercase",
+            "number",
+            "special character",
+            "90 days"
+        ],
+        "expected_source": "it_policy.txt",
+        "answerable": true
+    },
+    {
+        "id": 7,
+        "category": "IT",
+        "question": "What are the IT Help Desk operating hours?",
+        "expected_answer": "8:00 AM to 8:00 PM, Monday through Friday",
+        "required_keywords": [
+            "8:00 AM",
+            "8:00 PM",
+            "Monday",
+            "Friday"
+        ],
+        "expected_source": "it_policy.txt",
+        "answerable": true
+    },
+    {
+        "id": 8,
+        "category": "IT",
+        "question": "What are the requirements for accessing internal applications remotely through the company VPN?",
+        "expected_answer": "Company VPN, multi-factor authentication and manager approval",
+        "required_keywords": [
+            "VPN",
+            "multi-factor authentication",
+            "manager approval"
+        ],
+        "expected_source": "it_policy.txt",
+        "answerable": true
+    },
+    {
+        "id": 9,
+        "category": "Security",
+        "question": "How often must employees complete security awareness training, and within how many days must new employees complete their initial security training?",
+        "expected_answer": "Every 6 months and within 15 days of joining",
+        "required_keywords": [
+            "6 months",
+            "15 days"
+        ],
+        "expected_source": "security_policy.pdf",
+        "answerable": true
+    },
+    {
+        "id": 10,
+        "category": "Security",
+        "question": "Within how many minutes must employees report suspected security incidents?",
+        "expected_answer": "Within 30 minutes of discovery",
+        "required_keywords": [
+            "30 minutes"
+        ],
+        "expected_source": "security_policy.pdf",
+        "answerable": true
+    },
+    {
+        "id": 11,
+        "category": "Travel",
+        "question": "What is the maximum travel advance employees can request?",
+        "expected_answer": "$750 with manager and finance department approval",
+        "required_keywords": [
+            "$750",
+            "manager",
+            "finance",
+            "approval"
+        ],
+        "expected_source": "travel_policy.pdf",
+        "answerable": true
+    },
+    {
+        "id": 12,
+        "category": "Travel",
+        "question": "What are the hotel accommodation limits per night for domestic and international business travel?",
+        "expected_answer": "$150 domestic and $250 international",
+        "required_keywords": [
+            "$150",
+            "$250",
+            "domestic",
+            "international"
+        ],
+        "expected_source": "travel_policy.pdf",
+        "answerable": true
+    },
+    {
+        "id": 13,
+        "category": "Cross-document",
+        "question": "How many days per week can employees work remotely, and what approvals and VPN security requirements must they follow to access internal applications?",
+        "expected_answer": "3 days per week with remote work manager approval, company security policies, VPN, multi-factor authentication and manager approval before requesting VPN access",
+        "required_keywords": [
+            "3 days per week",
+            "manager approval",
+            "company security policies",
+            "VPN",
+            "multi-factor authentication"
+        ],
+        "expected_source": [
+            "hr_policy.txt",
+            "it_policy.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 14,
+        "category": "Unanswerable",
+        "question": "What is the annual employee performance bonus amount?",
+        "expected_answer": "I could not find that information in the provided documents.",
+        "required_keywords": [
+            "I could not find that information in the provided documents."
+        ],
+        "expected_source": null,
+        "answerable": false
+    },
+    {
+        "id": 15,
+        "category": "Unanswerable",
+        "question": "How long can employees reserve meeting rooms?",
         "expected_answer": "I could not find that information in the provided documents.",
         "required_keywords": [
             "I could not find that information in the provided documents."

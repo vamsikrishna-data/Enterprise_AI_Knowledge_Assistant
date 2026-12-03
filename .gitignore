@@ -22,3 +22,11 @@ Thumbs.db
 # Generated FAISS index and document metadata
 faiss_index.bin
 document_chunks.json
+
+
+
+# Knowledge base temporary and backup files
+faiss_index.bin.tmp
+document_chunks.json.tmp
+faiss_index.bin.bak
+document_chunks.json.bak

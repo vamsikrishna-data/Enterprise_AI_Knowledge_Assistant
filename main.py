@@ -3,10 +3,11 @@ from app.rag_pipeline import answer_question
 
 
 def main():
-    print("\nEnterprise AI Knowledge Assistant")
-    print("---------------------------------")
 
-    question = input("\nAsk your HR question: ")
+    print("\nEnterprise AI Knowledge Assistant")
+    print("=" * 50)
+
+    question = input("\nAsk your enterprise policy question: ")
 
     result = answer_question(question)
 
@@ -17,16 +18,30 @@ def main():
     print(result["answer"])
 
     print("\nRETRIEVED SOURCES:")
+
     for source in result["sources"]:
         print(f"- {source}")
 
-    # Display retrieval similarity scores
-    print("\nRETRIEVAL SCORES:")
+    print("\nRETRIEVAL DETAILS:")
+    print("=" * 50)
 
-    for chunk in result["retrieved_chunks"]:
+    for rank, chunk in enumerate(
+        result["retrieved_chunks"],
+        start=1
+    ):
+
+        metadata = chunk["metadata"]
+
+        print(f"\nRank: {rank}")
         print(f"Score: {chunk['score']:.4f}")
-        print(f"Text: {chunk['content'][:150]}")
-        print("---------------------------------")
+        print(f"Source: {metadata['source']}")
+        print(f"Chunk ID: {metadata.get('chunk_id')}")
+
+        if "page" in metadata:
+            print(f"PDF Page: {metadata['page']}")
+
+        print(f"Content:\n{chunk['content']}")
+        print("-" * 50)
 
 
 if __name__ == "__main__":
